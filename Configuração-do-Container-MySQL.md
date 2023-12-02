@@ -9,7 +9,7 @@ Certifique-se de ter o Docker instalado em seu sistema. Você pode baixar o Dock
 Execute o seguinte comando no terminal para criar um container MySQL:
 
 ```
-docker run -e MYSQL_ROOT_PASSWORD=sua_senha -e MYSQL_DATABASE=seu_banco_de_dados -e MYSQL_USER=seu_usuario -e MYSQL_PASSWORD=sua_senha -d -p 3306:3306 --name mysql_container --restart always mysql:latest
+docker run -e MYSQL_ROOT_PASSWORD=sua_senha -e MYSQL_DATABASE=seu_banco_de_dados -e MYSQL_USER=seu_usuario -e MYSQL_PASSWORD=sua_senha -d -p 3306:3306 --name mysql_container --restart always mysql:8.0
 ```
 
 Substitua `sua_senha` pela senha desejada. 
