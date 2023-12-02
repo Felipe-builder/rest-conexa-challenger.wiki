@@ -29,6 +29,8 @@ Por padrão, os aplicativos Spring Boot retornam respostas JSON. Para habilitar 
 
 Para configurar a negociação de conteúdo, você precisa adicionar o seguinte código ao seu aplicativo Spring Boot:
 
+**Config para QueryParams**
+
 `JAVA`
 ```
 @Configuration
@@ -47,16 +49,54 @@ public class WebConfig implements WebMvcConfigurer {
   }
 }
 ```
+
+**Config para Headers**
+
+`JAVA`
+```
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+	@Override
+	public void configureContentNegotiation(ContentNegotiationConfigurer configurer) {
+		configurer.favorParameter(false)
+			.parameterName("mediaType").ignoreAcceptHeader(false)
+			.useRegisteredExtensionsOnly(false)
+			.defaultContentType(MediaType.APPLICATION_JSON)
+				.mediaType("json", MediaType.APPLICATION_JSON)
+				.mediaType("xml", MediaType.APPLICATION_XML);
+	}
+	
+	
+}
+
+```
+
+
 Esta configuração permitirá que você especifique o formato desejado da resposta através do parâmetro de consulta mediaType. Isso significa que se o parâmetro de consulta mediaType estiver presente, a resposta será formatada de acordo com o valor do parâmetro de consulta. Se o parâmetro de consulta mediaType não estiver presente, a resposta será formatada como JSON.
 
 ## Exemplos de Uso
 ### Exemplo de Requisição XML
 Faça uma requisição GET especificando o formato XML:
 
+**Request com QueryParams**
+
 `http`
 ```
 GET http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f?mediaType=xml
 ```
+
+**Request com Headers**
+
+`http`
+```
+GET http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f
+
+Request Headers {
+   Accept: application/xml
+}
+```
+
 Resporta XML:
 
 `XML`
