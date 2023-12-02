@@ -20,6 +20,37 @@ Certifique-se de ter as dependências corretas em seu arquivo pom.xml:
 </dependencies>
 ```
 
+Adicione o pluging
+```
+<build>
+    <plugins>
+        <!-- Outros plugins -->
+	<plugin>
+	   <groupId>org.flywaydb</groupId>
+	   <artifactId>flyway-maven-plugin</artifactId>
+	   <configuration>
+	      <url>jdbc:mysql://localhost:3306/rest-conexa-challenger?useTimezone=true&amp;serverTimezone=UTC&amp;useSSL=false</url>
+	      <user>root</user>
+	      <password>admin123</password>
+	         </configuration>
+		 <dependencies>
+		    <dependency>
+		       <groupId>com.mysql</groupId>
+		       <artifactId>mysql-connector-j</artifactId>
+		       <version>${mysql.connect.version}</version>
+		       <exclusions>
+		          <exclusion>
+			     <artifactId>slf4j-api</artifactId>
+			     <groupId>org.slf4j</groupId>
+			  </exclusion>
+		       </exclusions>
+		    </dependency>
+		 </dependencies>
+	</plugin>
+   </plugins>
+</build>
+```
+
 
 ### Configuração do application
 
