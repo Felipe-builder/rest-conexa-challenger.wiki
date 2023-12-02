@@ -16,27 +16,31 @@ Substitua `sua_senha` pela senha desejada.
 Substitua `seu_banco_de_dados` pelo nome do seu banco de dados.
 Substitua `seu_usuario` pelo nome do seu usuário.
 
-```
-ALTER USER 'seu_usuario'@'%' IDENTIFIED WITH 'mysql_native_password' BY 'sua_senha';
-```
+
 ## Tratativa do Erro "Public Key Retrieval is not allowed"
 Se você encontrar o erro "Public Key Retrieval is not allowed" ao tentar conectar-se ao MySQL, siga estas etapas:
 
-Conecte-se ao bash do container MySQL:
 
-```
-docker exec -it mysql_container bash
-Abra o cliente MySQL:
-bash
-Copy code
-mysql -u seu_usuario -p
-Execute o comando SQL para permitir a recuperação da chave pública:
-sql
-Copy code
-ALTER USER 'seu_usuario'@'%' IDENTIFIED WITH 'mysql_native_password' BY 'sua_senha';
-Passo 5: Conclusão
-O seu container MySQL está configurado corretamente, e o erro "Public Key Retrieval is not allowed" foi tratado.
 
-Agora, você pode conectar-se ao MySQL usando clientes como DBeaver sem encontrar esse erro. Certifique-se de usar o usuário e a senha definidos durante a criação do container.
+1. Conecte-se ao bash do container MySQL: 
+    ```
+    docker exec -it mysql_container bash
+    ```
+2. Abra o cliente MySQL:
+    ```
+    mysql -u seu_usuario -p
+    ```
 
-Observação: Este guia assume que você está executando os comandos em um ambiente Unix-like. Se você estiver usando o Windows, ajuste os comandos conforme necessário.
+3. Execute o comando SQL para permitir a recuperação da chave pública:
+    ```
+    ALTER USER 'seu_usuario'@'%' IDENTIFIED WITH 'mysql_native_password' BY 'sua_senha';
+    ```
+
+
+4. O seu container MySQL está configurado corretamente, e o erro "Public Key Retrieval is not allowed" foi tratado.
+
+> A gora, você pode conectar-se ao MySQL usando clientes como DBeaver sem encontrar esse erro. Certifique-se de usar o usuário e a senha definidos durante a criação do container.
+
+## Conclusão
+
+Observação: Este guia assume que você está executando os comandos em um ambiente Linux. Se você estiver usando o Windows, ajuste os comandos conforme necessário.
