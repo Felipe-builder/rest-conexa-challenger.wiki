@@ -13,7 +13,7 @@ docker run -e MYSQL_ROOT_PASSWORD=sua_senha -e MYSQL_DATABASE=seu_banco_de_dados
 ```
 
 Substitua `sua_senha` pela senha desejada. 
-Substitua `seu_banco_de_dados` pelo nome do seu banco de dados. ****
+Substitua `seu_banco_de_dados` pelo nome do seu banco de dados.
 Substitua `seu_usuario` pelo nome do seu usuário. 
 
 **Valores para o ambiente de Desenvolvimento:**
