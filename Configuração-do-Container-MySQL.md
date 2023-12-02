@@ -12,10 +12,16 @@ Execute o seguinte comando no terminal para criar um container MySQL:
 docker run -e MYSQL_ROOT_PASSWORD=sua_senha -e MYSQL_DATABASE=seu_banco_de_dados -e MYSQL_USER=seu_usuario -e MYSQL_PASSWORD=sua_senha -d -p 3306:3306 --name mysql_container --restart always mysql:latest
 ```
 
-Substitua `sua_senha` pela senha desejada.
-Substitua `seu_banco_de_dados` pelo nome do seu banco de dados.
-Substitua `seu_usuario` pelo nome do seu usuário.
+Substitua `sua_senha` pela senha desejada. 
+Substitua `seu_banco_de_dados` pelo nome do seu banco de dados. ****
+Substitua `seu_usuario` pelo nome do seu usuário. 
 
+**Valores para o ambiente de Desenvolvimento:**
+```
+sua_senha: admin123
+seu_usuario: root
+seu_banco_de_dados: rest-conexa-challenger
+```
 
 ## Tratativa do Erro "Public Key Retrieval is not allowed"
 Se você encontrar o erro "Public Key Retrieval is not allowed" ao tentar conectar-se ao MySQL, siga estas etapas:
