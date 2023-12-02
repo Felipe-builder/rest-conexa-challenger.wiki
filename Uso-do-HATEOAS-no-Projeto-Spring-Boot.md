@@ -77,6 +77,22 @@ Ao implementar o HATEOAS no projeto, tornamos as respostas da API mais dinâmica
   * Endpoint: /api/v1/user
   * Corpo da Requisição: JSON com dados atualizados do usuário.
   * Resposta: Detalhes do usuário atualizado com links.
+  * Resultado:
+    * ```
+      {
+        "id": "46eb3cea-d202-4382-8e63-c1eb1d4c919f",
+        "email": "givonaldo_pereira0@gmail.com",
+        "full_name": "Givonaldo Pereira 123",
+        "specialty": "Cardiologista - SR - 1",
+        "cpf": "101.202.303-10",
+        "birth_date": "1980-03-10",
+        "phone": "(21) 3232-6562",
+        "_links": {
+            "self": {
+                "href": "http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f"
+            }
+        }
+      }
   
 * **Atualizar Senha do Usuário:**
   * Método: PATCH
