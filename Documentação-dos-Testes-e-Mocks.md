@@ -126,8 +126,8 @@ Esta documentação descreve os testes realizados nos repositórios da aplicaç�
       * O método delete do repositório é chamado uma vez.
 
 
-## Mocks
-### MockUser
+## 3. Mocks
+### 3.1. MockUser
 O MockUser é uma classe utilizada para criar objetos de usuário mockados para testes.
 
 * Métodos Principais:
