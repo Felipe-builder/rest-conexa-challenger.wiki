@@ -9,7 +9,7 @@ Neste documento, abordaremos como usar o Flyway em conjunto com um projeto Sprin
 ### Dependências Maven
 Certifique-se de ter as dependências corretas em seu arquivo pom.xml:
 
-```
+```xml
 <dependencies>
     <!-- Outras dependências -->
     <dependency>
@@ -21,7 +21,7 @@ Certifique-se de ter as dependências corretas em seu arquivo pom.xml:
 ```
 
 Adicione o pluging
-```
+```xml
 <build>
     <plugins>
         <!-- Outros plugins -->
@@ -55,7 +55,7 @@ Adicione o pluging
 ### Configuração do application
 
 Adicione as configurações do banco de dados em seu arquivo application.properties:
-```
+```properties
 # outras configs
 
 spring.flyway.locations=classpath:db/migration
@@ -67,7 +67,7 @@ spring.flyway.password=docker
 
 Adicione as configurações do banco de dados em seu arquivo application.yml:
 
-```
+```yml
 spring:
   # outras configs...
   # adicione estes abaixos
@@ -84,14 +84,14 @@ spring:
 ### Via Maven
 Para executar as migrações usando o Maven, utilize o seguinte comando dentro do terminal na pasta do projeto:
 
-```
+```bash
 mvn flyway:migrate
 ```
 
 ## Maven Package e Spring Boot Run
 Você também pode incorporar a execução das migrações ao empacotamento do projeto e à inicialização do Spring Boot:
 
-```
+```bash
 mvn clean package spring-boot:run -DskipTests
 ```
 
