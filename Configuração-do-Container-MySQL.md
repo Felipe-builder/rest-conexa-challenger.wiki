@@ -8,7 +8,7 @@ Certifique-se de ter o Docker instalado em seu sistema. Você pode baixar o Dock
 ## Passo 2: Criação do Container MySQL
 Execute o seguinte comando no terminal para criar um container MySQL:
 
-```
+```bash
 docker run -e MYSQL_ROOT_PASSWORD=sua_senha -e MYSQL_DATABASE=seu_banco_de_dados -e MYSQL_USER=seu_usuario -e MYSQL_PASSWORD=sua_senha -d -p 3306:3306 --name mysql_container --restart always mysql:8.0
 ```
 
@@ -29,23 +29,23 @@ Se você encontrar o erro "Public Key Retrieval is not allowed" ao tentar conect
 
 
 1. Conecte-se ao bash do container MySQL: 
-    ```
+    ```bash
     docker exec -it mysql_container bash
     ```
 2. Abra o cliente MySQL:
-    ```
+    ```bash
     mysql -u seu_usuario -p
     ```
 
 3. Execute o comando SQL para permitir a recuperação da chave pública:
-    ```
+    ```bash
     ALTER USER 'seu_usuario'@'%' IDENTIFIED WITH 'mysql_native_password' BY 'sua_senha';
     ```
 
 
 4. O seu container MySQL está configurado corretamente, e o erro "Public Key Retrieval is not allowed" foi tratado.
 
-> A gora, você pode conectar-se ao MySQL usando clientes como DBeaver sem encontrar esse erro. Certifique-se de usar o usuário e a senha definidos durante a criação do container.
+    * A gora, você pode conectar-se ao MySQL usando clientes como DBeaver sem encontrar esse erro. Certifique-se de usar o usuário e a senha definidos durante a criação do container.
 
 ## Conclusão
 
