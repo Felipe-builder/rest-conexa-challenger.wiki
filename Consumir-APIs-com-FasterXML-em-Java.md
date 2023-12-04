@@ -53,7 +53,7 @@ public class WebConfig implements WebMvcConfigurer {
 **Config para Headers**
 
 `JAVA`
-```
+```java
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
@@ -82,14 +82,14 @@ Faça uma requisição GET especificando o formato XML:
 **Request com QueryParams**
 
 `http`
-```
+```bash
 GET http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f?mediaType=xml
 ```
 
 **Request com Headers**
 
 `http`
-```
+```bash
 GET http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f
 
 Request Headers {
@@ -100,7 +100,7 @@ Request Headers {
 Resporta XML:
 
 `XML`
-```
+```xml
 <UserDTO>
     <id>46eb3cea-d202-4382-8e63-c1eb1d4c919f</id>
     <email>givonaldo_pereira0@gmail.com</email>
@@ -116,14 +116,14 @@ Resporta XML:
 Exemplo de Requisição JSON:
 
 `http`
-```
+```bash
 GET http://localhost:8080/api/v1/user/46eb3cea-d202-4382-8e63-c1eb1d4c919f?mediaType=json
 ```
 
 Resposta JSON:
 
 `JSON`
-```
+```json
 {
     "id": "46eb3cea-d202-4382-8e63-c1eb1d4c919f",
     "email": "givonaldo_pereira0@gmail.com",
