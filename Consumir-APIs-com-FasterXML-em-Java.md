@@ -32,7 +32,7 @@ Para configurar a negociação de conteúdo, você precisa adicionar o seguinte 
 **Config para QueryParams**
 
 `JAVA`
-```
+```java
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
