@@ -26,3 +26,37 @@ Se o serviço estiver em execução, você verá uma entrada para o contêiner R
 
 Agora, o Redis está configurado e pronto para ser usado pelo seu projeto para a revogação de tokens.
 
+## Configurando o Spring Boot para Redis
+Adicione a dependência do Spring Boot Starter para Redis ao seu arquivo `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+```
+
+## Configuração no application
+Abra ou crie o arquivo `application.properties` ou `application.yml` no seu projeto e adicione as seguintes configurações para que o Spring Boot possa se conectar ao serviço Redis:
+
+```properties
+# Configurações do Redis
+spring.redis.host=localhost
+spring.redis.port=6379
+```
+
+```yml
+spring:
+  # outras propriedades
+  data:
+    redis:
+      host: localhost
+      port: 6379
+```
+
+## Verificando a Conexão do Spring Boot com o Redis
+Para verificar se o Spring Boot está se conectando corretamente ao serviço Redis, inicie sua aplicação Spring Boot e procure mensagens de log indicando a conexão bem-sucedida.
+
+Agora, você configurou com sucesso um serviço Redis para o seu aplicativo Spring Boot, permitindo a implementação de funcionalidades como revogação de tokens. Certifique-se de ajustar as configurações conforme necessário para o seu ambiente específico.
+
+Lembre-se de que esta é uma configuração básica e pode precisar ser ajustada de acordo com os requisitos específicos do seu projeto.
